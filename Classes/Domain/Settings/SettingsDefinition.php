@@ -40,6 +40,7 @@ class SettingsDefinition
             new Setting(
                 key: 'promptPrefix',
                 type: Setting::TYPE_TEXTAREA,
+                environmentVariable: ConfigurationUtility::ENVIRONMENT_PROMPT_PREFIX,
             ),
             new Setting(
                 key: 'promptPlaceholder',
