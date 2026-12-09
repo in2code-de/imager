@@ -75,6 +75,7 @@ its own submodule, so installing one or more of them results in one common "AI" 
 - Order of precedence: environment variable > backend module > Extension Manager configuration > default value
 - Access is granted per backend user group: allow the module "AI" and the submodule of this extension. The API key and file/folder paths can only be seen
   and changed by administrators, the stored API key is never sent back to the browser.
+  Settings that may cause costs (model and prompt prefix) can only be changed by administrators as well.
 - Saving the settings requires the backend user to confirm the password (sudo mode, valid for all in2code AI
   extensions for 15 minutes). TYPO3 skips this confirmation in the Development context.
   Backend users without a local password (e.g. single sign-on) can only save the settings if the authentication
