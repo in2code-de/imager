@@ -23,3 +23,7 @@ services:
   # Public, because ConfigurationUtility reads the module settings via GeneralUtility::makeInstance()
   In2code\Imager\Domain\Repository\SettingsRepository:
     public: true
+
+  In2code\Imager\Domain\Service\ModelListService:
+    arguments:
+      $cache: '@cache.hash'

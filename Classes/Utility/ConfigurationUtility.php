@@ -14,6 +14,7 @@ class ConfigurationUtility
     public const DEFAULT_GEMINI_MODEL = 'gemini-3-pro-image:generateContent';
     public const ENVIRONMENT_API_KEY = 'GOOGLE_API_KEY';
     public const ENVIRONMENT_GEMINI_MODEL = 'GOOGLE_GEMINI_MODEL';
+    public const GENERATES_IMAGES = true;
     public const ENVIRONMENT_PROMPT_PREFIX = 'IMAGER_PROMPT_PREFIX';
 
     private static ?SettingsDefinition $settingsDefinition = null;

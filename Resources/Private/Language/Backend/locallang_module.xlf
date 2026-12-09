@@ -31,7 +31,7 @@
 				<source>Gemini model</source>
 			</trans-unit>
 			<trans-unit id="setting.geminiModel.description">
-				<source>Model identifier including method, e.g. gemini-3-pro-image:generateContent</source>
+				<source>Image models available for your API key, grouped by quality and price. If the list cannot be loaded, enter the model identifier including method, e.g. gemini-3-pro-image:generateContent</source>
 			</trans-unit>
 			<trans-unit id="setting.promptPrefix">
 				<source>Prompt prefix (system prompt)</source>
@@ -86,6 +86,27 @@
 			</trans-unit>
 			<trans-unit id="source.none">
 				<source>Not configured yet.</source>
+			</trans-unit>
+			<trans-unit id="option.currentModel">
+				<source>Current: %s (not available in the list for this API key)</source>
+			</trans-unit>
+			<trans-unit id="model.group.flashLite">
+				<source>Flash-Lite – fast and low-cost</source>
+			</trans-unit>
+			<trans-unit id="model.group.flash">
+				<source>Flash – balanced quality and price</source>
+			</trans-unit>
+			<trans-unit id="model.group.pro">
+				<source>Pro – highest quality, more expensive</source>
+			</trans-unit>
+			<trans-unit id="model.group.latest">
+				<source>Always the latest version (alias)</source>
+			</trans-unit>
+			<trans-unit id="model.group.other">
+				<source>Other models</source>
+			</trans-unit>
+			<trans-unit id="setting.promptPrefix.example">
+				<source>e.g. Photorealistic, natural light, no text in the image.</source>
 			</trans-unit>
 			<trans-unit id="option.default">
 				<source>Default (%s)</source>
