@@ -10,13 +10,14 @@ use In2code\Imager\Utility\ConfigurationUtility;
 
 class SettingsDefinition
 {
+    /**
+     * @var array<string, Setting>
+     */
+    private array $settings = [];
+
     public function getSettingByKey(string $key): Setting
     {
-        $settings = array_filter(
-            $this->getSettings(),
-            static fn(Setting $setting): bool => $setting->key === $key
-        );
-        return reset($settings) ?: new Setting($key);
+        return $this->getSettings()[$key] ?? new Setting($key);
     }
 
     /**
@@ -28,40 +29,51 @@ class SettingsDefinition
     }
 
     /**
-     * @return Setting[]
+     * @return array<string, Setting>
      */
     public function getSettings(): array
     {
+        if ($this->settings === []) {
+            $this->settings = $this->buildSettings();
+        }
+        return $this->settings;
+    }
+
+    /**
+     * @return array<string, Setting>
+     */
+    protected function buildSettings(): array
+    {
         return [
-            new Setting(
+            'apiKey' => new Setting(
                 key: 'apiKey',
                 type: Setting::TYPE_PASSWORD,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_API_KEY,
                 access: SettingAccess::Admin,
             ),
-            new Setting(
+            'geminiModel' => new Setting(
                 key: 'geminiModel',
                 type: Setting::TYPE_MODEL,
                 default: ConfigurationUtility::DEFAULT_GEMINI_MODEL,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_GEMINI_MODEL,
             ),
-            new Setting(
+            'promptPrefix' => new Setting(
                 key: 'promptPrefix',
                 type: Setting::TYPE_TEXTAREA,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_PROMPT_PREFIX,
             ),
-            new Setting(
+            'promptPlaceholder' => new Setting(
                 key: 'promptPlaceholder',
             ),
-            new Setting(
+            'promptValue' => new Setting(
                 key: 'promptValue',
             ),
-            new Setting(
+            'combinedIdentifier' => new Setting(
                 key: 'combinedIdentifier',
                 default: '1:/_imager/',
                 access: SettingAccess::Admin,
             ),
-            new Setting(
+            'aspectRatio' => new Setting(
                 key: 'aspectRatio',
                 type: Setting::TYPE_SELECT,
                 default: '16:9',

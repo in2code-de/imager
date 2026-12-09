@@ -16,9 +16,11 @@ class ConfigurationUtility
     public const ENVIRONMENT_GEMINI_MODEL = 'GOOGLE_GEMINI_MODEL';
     public const ENVIRONMENT_PROMPT_PREFIX = 'IMAGER_PROMPT_PREFIX';
 
+    private static ?SettingsDefinition $settingsDefinition = null;
+
     public static function getConfigurationByKey(string $key): string
     {
-        return GeneralUtility::makeInstance(SettingsDefinition::class)
+        return self::getSettingsDefinition()
             ->getSettingByKey($key)
             ->resolveValue(self::getModuleSettingByKey($key), self::getExtensionConfigurationByKey($key));
     }
@@ -37,6 +39,12 @@ class ConfigurationUtility
     public static function getModel(): string
     {
         return self::getConfigurationByKey('geminiModel');
+    }
+
+    protected static function getSettingsDefinition(): SettingsDefinition
+    {
+        self::$settingsDefinition ??= GeneralUtility::makeInstance(SettingsDefinition::class);
+        return self::$settingsDefinition;
     }
 
     /**
