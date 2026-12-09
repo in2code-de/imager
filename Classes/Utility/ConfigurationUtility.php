@@ -28,7 +28,7 @@ class ConfigurationUtility
     public static function getExtensionConfigurationByKey(string $key): string
     {
         $configuration = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('imager');
-        return (string)($configuration[$key] ?? '');
+        return trim((string)($configuration[$key] ?? ''));
     }
 
     public static function getApiKey(): string

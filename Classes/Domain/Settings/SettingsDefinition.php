@@ -64,9 +64,11 @@ class SettingsDefinition
             ),
             'promptPlaceholder' => new Setting(
                 key: 'promptPlaceholder',
+                type: Setting::TYPE_LABEL,
             ),
             'promptValue' => new Setting(
                 key: 'promptValue',
+                type: Setting::TYPE_LABEL,
             ),
             'combinedIdentifier' => new Setting(
                 key: 'combinedIdentifier',
