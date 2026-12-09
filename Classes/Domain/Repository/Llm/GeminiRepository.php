@@ -72,7 +72,7 @@ class GeminiRepository extends AbstractRepository implements RepositoryInterface
             'generationConfig' => [
                 'responseModalities' => ['image'],
                 'imageConfig' => [
-                    'aspectRatio' => ConfigurationUtility::getConfigurationByKey('aspectRatio') ?: '16:9',
+                    'aspectRatio' => ConfigurationUtility::getConfigurationByKey('aspectRatio'),
                 ],
             ],
         ];
