@@ -20,6 +20,14 @@ class SettingsDefinition
     }
 
     /**
+     * @return string[]
+     */
+    public function getKeysUnsupportedByModel(): array
+    {
+        return [];
+    }
+
+    /**
      * @return Setting[]
      */
     public function getSettings(): array
