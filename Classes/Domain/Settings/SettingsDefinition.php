@@ -56,11 +56,13 @@ class SettingsDefinition
                 type: Setting::TYPE_MODEL,
                 default: ConfigurationUtility::DEFAULT_GEMINI_MODEL,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_GEMINI_MODEL,
+                access: SettingAccess::Admin,
             ),
             'promptPrefix' => new Setting(
                 key: 'promptPrefix',
                 type: Setting::TYPE_TEXTAREA,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_PROMPT_PREFIX,
+                access: SettingAccess::Admin,
             ),
             'promptPlaceholder' => new Setting(
                 key: 'promptPlaceholder',
