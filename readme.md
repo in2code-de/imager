@@ -73,6 +73,9 @@ its own submodule, so installing one or more of them results in one common "AI" 
 - Environment variables (`GOOGLE_API_KEY`, `GOOGLE_GEMINI_MODEL`, `IMAGER_PROMPT_PREFIX`) always win - the related fields are
   shown as locked then. Invalid values in environment variables are ignored.
 - Order of precedence: environment variable > backend module > Extension Manager configuration > default value
+- `geminiModel` is chosen from a list of the image models available for the API key, grouped by Flash-Lite, Flash and Pro.
+  The list is loaded from the Gemini API and cached for one day. Without API key or if the list cannot be loaded, the
+  model identifier can be entered as text.
 - Access is granted per backend user group: allow the module "AI" and the submodule of this extension. The API key and file/folder paths can only be seen
   and changed by administrators, the stored API key is never sent back to the browser.
   Settings that may cause costs (model and prompt prefix) can only be changed by administrators as well.
