@@ -75,7 +75,8 @@ its own submodule, so installing one or more of them results in one common "AI" 
 - Order of precedence: environment variable > backend module > Extension Manager configuration > default value
 - `geminiModel` is chosen from a list of the image models available for the API key, grouped by Flash-Lite, Flash and Pro.
   The list is loaded from the Gemini API and cached for one day. Without API key or if the list cannot be loaded, the
-  model identifier can be entered as text.
+  model identifier can be entered as text. With a custom provider, labels, environment variables and the model list come
+  from the provider (see [Custom LLM Integration](#custom-llm-integration-like-dall-e-stable-diffusion-midjourney-etc)).
 - Access is granted per backend user group: allow the module "AI" and the submodule of this extension. The API key and file/folder paths can only be seen
   and changed by administrators, the stored API key is never sent back to the browser.
   Settings that may cause costs (model and prompt prefix) can only be changed by administrators as well.
@@ -207,6 +208,55 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['imager']['llmRepositoryClass']
 
 **Hint**: The `AbstractRepository` base class provides methods for file storage, folder management,
 and temporary file handling, so you only need to implement the image generation logic specific to your LLM provider.
+
+### Use the settings module with your provider
+
+The backend module works with every provider. Read the API key and the model in your repository with
+`ConfigurationUtility::getApiKey()` and `ConfigurationUtility::getModel()` (instead of `getenv()` as in the example
+above), then they can be maintained in the module. Implement the optional interfaces to describe your provider:
+
+- `In2code\Imager\Domain\Repository\Llm\ProviderInterface` (static methods): the name shown in the labels (e.g. "OpenAI API key"),
+  the environment variables for API key and model, the default model and the settings your provider ignores
+  (they are disabled in the module)
+- `In2code\Imager\Domain\Repository\Llm\ModelListProviderInterface`: return the available models for an API key, grouped
+  (`['Group' => ['model-id' => 'Label']]`), to offer a select box instead of a text field. The list is requested on
+  every call of the module, so cache it and use a short timeout
+
+```php
+class DallERepository extends AbstractRepository implements RepositoryInterface, ProviderInterface
+{
+    public static function getProviderName(): string
+    {
+        return 'OpenAI';
+    }
+
+    public static function getApiKeyEnvironmentVariable(): string
+    {
+        return 'OPENAI_API_KEY';
+    }
+
+    public static function getModelEnvironmentVariable(): string
+    {
+        return 'OPENAI_MODEL';
+    }
+
+    public static function getDefaultModel(): string
+    {
+        return 'dall-e-3';
+    }
+
+    public static function getUnsupportedSettings(string $model): array
+    {
+        return [];
+    }
+
+    // ...
+}
+```
+
+Without these interfaces the module shows neutral labels ("API key", "Model") and a text field for the model.
+API key and model are stored once per extension: after switching the provider, enter the key and the model of the new
+provider.
 
 ## Changelog and breaking changes
 

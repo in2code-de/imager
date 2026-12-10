@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace In2code\Imager\Domain\Repository\Llm;
 
+use In2code\Imager\Domain\Service\GeminiModelListService;
 use In2code\Imager\Events\BeforeRequestEvent;
 use In2code\Imager\Exception\ApiException;
 use In2code\Imager\Exception\ConfigurationException;
@@ -14,11 +15,20 @@ use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
 use TYPO3\CMS\Core\Resource\StorageRepository;
 
-class GeminiRepository extends AbstractRepository implements RepositoryInterface
+class GeminiRepository extends AbstractRepository implements
+    RepositoryInterface,
+    ProviderInterface,
+    ModelListProviderInterface
 {
+    private const PROVIDER_NAME = 'Gemini';
+    private const ENVIRONMENT_API_KEY = 'GOOGLE_API_KEY';
+    private const ENVIRONMENT_MODEL = 'GOOGLE_GEMINI_MODEL';
+    private const DEFAULT_MODEL = 'gemini-3-pro-image:generateContent';
+
     private string $apiKey;
     private string $apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/';
     private string $model;
+    private ?GeminiModelListService $modelListService = null;
 
     public function __construct(
         protected StorageRepository $storageRepository,
@@ -29,6 +39,42 @@ class GeminiRepository extends AbstractRepository implements RepositoryInterface
         parent::__construct($storageRepository, $resourceFactory, $requestFactory);
         $this->apiKey = ConfigurationUtility::getApiKey();
         $this->model = ConfigurationUtility::getModel();
+    }
+
+    // Method injection keeps the constructor compatible for classes extending this repository
+    public function injectModelListService(GeminiModelListService $modelListService): void
+    {
+        $this->modelListService = $modelListService;
+    }
+
+    public static function getProviderName(): string
+    {
+        return self::PROVIDER_NAME;
+    }
+
+    public static function getApiKeyEnvironmentVariable(): string
+    {
+        return self::ENVIRONMENT_API_KEY;
+    }
+
+    public static function getModelEnvironmentVariable(): string
+    {
+        return self::ENVIRONMENT_MODEL;
+    }
+
+    public static function getDefaultModel(): string
+    {
+        return self::DEFAULT_MODEL;
+    }
+
+    public static function getUnsupportedSettings(string $model): array
+    {
+        return [];
+    }
+
+    public function getAvailableModels(string $apiKey): array
+    {
+        return $this->modelListService?->getGroupedModels($apiKey) ?? [];
     }
 
     public function checkApiKey(): void

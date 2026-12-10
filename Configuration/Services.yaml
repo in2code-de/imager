@@ -24,6 +24,6 @@ services:
   In2code\Imager\Domain\Repository\SettingsRepository:
     public: true
 
-  In2code\Imager\Domain\Service\ModelListService:
+  In2code\Imager\Domain\Service\GeminiModelListService:
     arguments:
       $cache: '@cache.hash'

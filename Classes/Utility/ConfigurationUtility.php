@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace In2code\Imager\Utility;
 
+use In2code\Imager\Domain\Repository\Llm\GenericProvider;
+use In2code\Imager\Domain\Repository\Llm\LlmRepositoryFactory;
+use In2code\Imager\Domain\Repository\Llm\ProviderInterface;
 use In2code\Imager\Domain\Repository\SettingsRepository;
 use In2code\Imager\Domain\Settings\SettingsDefinition;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
@@ -11,9 +14,6 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 class ConfigurationUtility
 {
-    public const DEFAULT_GEMINI_MODEL = 'gemini-3-pro-image:generateContent';
-    public const ENVIRONMENT_API_KEY = 'GOOGLE_API_KEY';
-    public const ENVIRONMENT_GEMINI_MODEL = 'GOOGLE_GEMINI_MODEL';
     public const GENERATES_IMAGES = true;
     public const ENVIRONMENT_PROMPT_PREFIX = 'IMAGER_PROMPT_PREFIX';
 
@@ -40,6 +40,15 @@ class ConfigurationUtility
     public static function getModel(): string
     {
         return self::getConfigurationByKey('geminiModel');
+    }
+
+    /**
+     * @return class-string<ProviderInterface>
+     */
+    public static function getProviderClass(): string
+    {
+        $repositoryClass = LlmRepositoryFactory::getRepositoryClass();
+        return is_a($repositoryClass, ProviderInterface::class, true) ? $repositoryClass : GenericProvider::class;
     }
 
     protected static function getSettingsDefinition(): SettingsDefinition

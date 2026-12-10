@@ -25,7 +25,7 @@ class SettingsDefinition
      */
     public function getKeysUnsupportedByModel(): array
     {
-        return [];
+        return ConfigurationUtility::getProviderClass()::getUnsupportedSettings(ConfigurationUtility::getModel());
     }
 
     /**
@@ -44,18 +44,19 @@ class SettingsDefinition
      */
     protected function buildSettings(): array
     {
+        $provider = ConfigurationUtility::getProviderClass();
         return [
             'apiKey' => new Setting(
                 key: 'apiKey',
                 type: Setting::TYPE_PASSWORD,
-                environmentVariable: ConfigurationUtility::ENVIRONMENT_API_KEY,
+                environmentVariable: $provider::getApiKeyEnvironmentVariable(),
                 access: SettingAccess::Admin,
             ),
             'geminiModel' => new Setting(
                 key: 'geminiModel',
                 type: Setting::TYPE_MODEL,
-                default: ConfigurationUtility::DEFAULT_GEMINI_MODEL,
-                environmentVariable: ConfigurationUtility::ENVIRONMENT_GEMINI_MODEL,
+                default: $provider::getDefaultModel(),
+                environmentVariable: $provider::getModelEnvironmentVariable(),
                 access: SettingAccess::Admin,
             ),
             'promptPrefix' => new Setting(

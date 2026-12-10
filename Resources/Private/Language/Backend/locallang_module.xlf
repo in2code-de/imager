@@ -22,16 +22,16 @@
 				<source>Save settings</source>
 			</trans-unit>
 			<trans-unit id="setting.apiKey">
-				<source>Gemini API key</source>
+				<source>API key</source>
 			</trans-unit>
 			<trans-unit id="setting.apiKey.description">
-				<source>Only visible for administrators. Recommended: set the environment variable GOOGLE_API_KEY instead. Leave empty to keep the stored key.</source>
+				<source>Only visible for administrators. Leave empty to keep the stored key.</source>
 			</trans-unit>
 			<trans-unit id="setting.geminiModel">
-				<source>Gemini model</source>
+				<source>Model</source>
 			</trans-unit>
 			<trans-unit id="setting.geminiModel.description">
-				<source>Image models available for your API key, grouped by quality and price. If the list cannot be loaded, enter the model identifier including method, e.g. gemini-3-pro-image:generateContent</source>
+				<source>Models available for your API key. If no list is shown, enter the model identifier.</source>
 			</trans-unit>
 			<trans-unit id="setting.promptPrefix">
 				<source>Prompt prefix (system prompt)</source>
@@ -122,6 +122,21 @@
 			</trans-unit>
 			<trans-unit id="message.invalid">
 				<source>Settings saved, but these values were invalid and have been ignored:</source>
+			</trans-unit>
+			<trans-unit id="setting.apiKey.provider">
+				<source>%s API key</source>
+			</trans-unit>
+			<trans-unit id="setting.geminiModel.provider">
+				<source>%s model</source>
+			</trans-unit>
+			<trans-unit id="secret.environmentRecommended">
+				<source>Recommended: set the environment variable %s instead.</source>
+			</trans-unit>
+			<trans-unit id="model.hint.noApiKey">
+				<source>Save an API key first to choose from the available models.</source>
+			</trans-unit>
+			<trans-unit id="model.hint.notLoaded">
+				<source>The model list could not be loaded. Check the API key or enter the model identifier.</source>
 			</trans-unit>
 		</body>
 	</file>
